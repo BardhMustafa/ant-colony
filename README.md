@@ -19,7 +19,12 @@ Sipas Dorigo, M., Maniezzo, V., & Colorni, A. (1996), ACO është një qasje met
 - **2-opt Local Search** - Significantly improves tour quality
 - **Swing Visualizer** - Interactive visualization of results
 
-## 📁 Struktura e Projektit
+## � Kërkesat
+
+- **Java:** JDK 11 ose më e re (rekomandohet JDK 21)
+- **Maven:** 3.6 ose më e re
+
+## �📁 Struktura e Projektit
 
 ```
 ant-colony/
@@ -30,28 +35,35 @@ ant-colony/
 │       ├── AntColonyOptimization.java # Algoritmi kryesor ACO
 │       ├── ACOVisualizer.java         # Vizualizimi grafik me Swing
 │       └── Main.java                  # Klasa kryesore për demonstrim
+├── pom.xml
 └── README.md
 ```
 
 ## 🚀 Ekzekutimi
 
-### Kompilimi dhe ekzekutimi nga command line:
+### Me Maven (Rekomanduar)
 
 ```bash
-# Navigoni në folderin e projektit
+# Klononi projektin
+git clone https://github.com/BardhMustafa/ant-colony.git
 cd ant-colony
 
+# Kompilimi
+mvn compile
+
+# Ekzekutimi
+mvn exec:java -Dexec.mainClass="aco.Main"
+```
+
+### Pa Maven (javac)
+
+```bash
 # Kompiloni të gjitha klasat
+cd ant-colony
 javac -d out src/aco/*.java
 
 # Ekzekutoni programin
 java -cp out aco.Main
-```
-
-### Ose me një komandë të vetme:
-
-```bash
-cd src && javac aco/*.java && java aco.Main
 ```
 
 ## ⚙️ Parametrat e Algoritmit
